@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<canvas id="bgc"></canvas>
+<div class="mesh"></div>
+<div class="cd" id="cd"></div>
+<div class="cr" id="cr"></div>
+<div class="toast" id="toast"></div>
+
+<!-- EDIT FAB -->
+<button class="edit-fab" onclick="togglePanel()" title="Edit Profile">✏️</button>
+
+<!-- EDIT PANEL -->
+<div class="edit-panel" id="editPanel">
+  <div class="ep-header">
+    <button class="ep-close" onclick="togglePanel()">✕</button>
+    <h2>✦ Edit Your Portfolio</h2>
+    <p>All changes reflect instantly on the page</p>
+  </div>
+  <div class="ep-tabs">
+    <button class="ep-tab active" onclick="switchTab('profile')">Profile</button>
+    <button class="ep-tab" onclick="switchTab('skills')">Skills</button>
+    <button class="ep-tab" onclick="switchTab('projects')">Projects</button>
+    <button class="ep-tab" onclick="switchTab('resume')">Resume</button>
+  </div>
+  <div class="ep-body">
+
+    <!-- PROFILE TAB -->
+    <div class="tab-pane active" id="tab-profile">
+      <div class="section-divider">Identity</div>
+      <div style="text-align:center;margin-bottom:20px;">
+        <div class="avatar-preview" id="avatarPreview" onclick="document.getElementById('avatarInput').click()">
+          <span id="avatarInitials">AM</span>
+        </div>
+        <input type="file" id="avatarInput" accept="image/*" onchange="uploadAvatar(event)">
+        <p style="font-size:.72rem;color:var(--muted);">Click avatar to upload photo</p>
+      </div>
+      <div class="fg"><label>Full Name</label><input type="text" id="e_name" value="Alex Morgan" oninput="update()"></div>
+      <div class="fg"><label>Role / Title</label><input type="text" id="e_role" value="Full Stack Developer" oninput="update()"></div>
+      <div class="fg"><label>Tagline (hero headline)</label><input type="text" id="e_tagline" value="Full Stack" oninput="update()"></div>
+      <div class="fg"><label>Status Badge</label><input type="text" id="e_status" value="Open to Opportunities" oninput="update()"></div>
+      <div class="fg"><label>About Bio (paragraph 1)</label><textarea id="e_bio1" oninput="update()">I'm a full-stack developer with 3+ years of experience building web applications that are fast, accessible, and genuinely useful. I specialize in the JavaScript ecosystem — React on the frontend, Node.js on the backend.</textarea></div>
+      <div class="fg"><label>About Bio (paragraph 2)</label><textarea id="e_bio2" oninput="update()">Beyond the code, I care deeply about user experience and clean architecture. I've worked with startups, agencies, and individual clients — delivering projects that range from e-commerce platforms to real-time apps.</textarea></div>
+
+      <div class="section-divider">Stats</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+        <div class="fg"><label>Stat 1 #</label><input type="text" id="e_s1n" value="15+" oninput="update()"></div>
+        <div class="fg"><label>Stat 2 #</label><input type="text" id="e_s2n" value="3yr" oninput="update()"></div>
+        <div class="fg"><label>Stat 3 #</label><input type="text" id="e_s3n" value="8" oninput="update()"></div>
+        <div class="fg"><label>Label 1</label><input type="text" id="e_s1l" value="Projects" oninput="update()"></div>
+        <div class="fg"><label>Label 2</label><input type="text" id="e_s2l" value="Experience" oninput="update()"></div>
+        <div class="fg"><label>Label 3</label><input type="text" id="e_s3l" value="Clients" oninput="update()"></div>
+      </div>
+
+      <div class="section-divider">Tech Stack Tags</div>
+      <div id="techTagsEp"></div>
+      <button class="add-btn" onclick="addTechTag()">+ Add Tech Tag</button>
+
+      <div class="section-divider">Social & Contact</div>
+      <div class="fg"><label>Email</label><input type="email" id="e_email" value="alex@example.com" oninput="update()"></div>
+      <div class="fg"><label>GitHub URL</label><input type="text" id="e_github" value="#" oninput="update()"></div>
+      <div class="fg"><label>LinkedIn URL</label><input type="text" id="e_linkedin" value="#" oninput="update()"></div>
+      <div class="fg"><label>Twitter / X URL</label><input type="text" id="e_twitter" value="#" oninput="update()"></div>
+      <div class="fg"><label>Resume PDF URL</label><input type="text" id="e_resume_link" value="#" oninput="update()"></div>
+
+      <div class="section-divider">Theme Colors</div>
+      <div class="fg"><label>Primary Color</label><div class="color-row"><input type="color" id="e_color1" value="#7c3aed" oninput="updateColors()"><span style="font-size:.8rem;color:var(--muted)">Violet accent</span></div></div>
+      <div class="fg"><label>Secondary Color</label><div class="color-row"><input type="color" id="e_color2" value="#ec4899" oninput="updateColors()"><span style="font-size:.8rem;color:var(--muted)">Pink accent</span></div></div>
+      <button class="ep-save" onclick="saveToLocal()">💾 Save Profile</button>
+    </div>
+
+    <!-- SKILLS TAB -->
+    <div class="tab-pane" id="tab-skills">
+      <div class="section-divider">Skills & Proficiency</div>
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:16px;">Name + percentage (0-100). Updates the animated bars live.</p>
+      <div id="skillsEp"></div>
+      <button class="add-btn" onclick="addSkill()">+ Add Skill</button>
+      <button class="ep-save" onclick="saveToLocal()">💾 Save Skills</button>
+    </div>
+
+    <!-- PROJECTS TAB -->
+    <div class="tab-pane" id="tab-projects">
+      <div class="section-divider">Projects</div>
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:16px;">Add, remove, or edit your project cards.</p>
+      <div id="projsEp"></div>
+      <button class="add-btn" onclick="addProject()">+ Add Project</button>
+      <button class="ep-save" onclick="saveToLocal()">💾 Save Projects</button>
+    </div>
+
+    <!-- RESUME TAB -->
+    <div class="tab-pane" id="tab-resume">
+      <div class="section-divider">Work Experience</div>
+      <div id="expEp"></div>
+      <button class="add-btn" onclick="addExp()">+ Add Experience</button>
+      <div class="section-divider">Education & Certs</div>
+      <div id="eduEp"></div>
+      <button class="add-btn" onclick="addEdu()">+ Add Education</button>
+      <button class="ep-save" onclick="saveToLocal()">💾 Save Resume</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo" id="nav-logo">AM.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Hire Me ✦</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hero-content">
+    <div class="hero-label"><span class="live-dot"></span> <span id="h_status">Open to Opportunities</span></div>
+    <h1 class="hero-title">
+      Hi, I'm <span id="h_name">Alex</span><br>
+      <span class="grad-text" id="h_tagline">Full Stack</span>
+      Developer.
+    </h1>
+    <p class="hero-desc">I build <span>fast, beautiful</span> web applications from idea to deployment. Passionate about clean code, intuitive design, and real-world impact.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-grad">View My Work →</a>
+      <a href="#contact" class="btn-outline">Let's Talk 💬</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="pc-top">
+        <div class="pc-avatar" id="pc_avatar"><span id="pc_initials">AM</span></div>
+        <div>
+          <div class="pc-name" id="pc_name">Alex Morgan</div>
+          <div class="pc-role" id="pc_role">Full Stack Developer</div>
+          <div class="pc-badge"><span class="live-dot"></span> <span id="pc_status">Available for work</span></div>
+        </div>
+      </div>
+      <div class="tech-cloud" id="pc_tech"></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-n" id="st1n">15+</div><div class="stat-l" id="st1l">Projects</div></div>
+        <div class="stat-box"><div class="stat-n" id="st2n">3yr</div><div class="stat-l" id="st2l">Experience</div></div>
+        <div class="stat-box"><div class="stat-n" id="st3n">8</div><div class="stat-l" id="st3l">Clients</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="about-wrap">
+    <div class="about-bio">
+      <div class="sec-eyebrow rv">About Me</div>
+      <h2 class="sec-title rv d1">Turning ideas into<br><span class="grad-text">digital reality</span></h2>
+      <p class="rv d2" id="bio1_out"></p>
+      <p class="rv d3" id="bio2_out"></p>
+      <div class="exp-cards rv d2" id="exp_cards_about"></div>
+    </div>
+    <div>
+      <div class="skills-panel rv d2">
+        <h3>⚡ Skills & Proficiency</h3>
+        <div id="skills_out"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="sec-eyebrow rv">Portfolio</div>
+  <h2 class="sec-title rv d1">Featured <span class="grad-text">Projects</span></h2>
+  <p class="sec-sub rv d2">A handpicked collection showcasing my skills across the full stack.</p>
+  <div class="proj-grid" id="proj_grid"></div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="section">
+  <div class="sec-eyebrow rv">Background</div>
+  <h2 class="sec-title rv d1">Experience & <span class="grad-text">Education</span></h2>
+  <p class="sec-sub rv d2">My professional journey. <a id="resume_dl" href="#" style="color:var(--p);text-underline-offset:4px">Download PDF →</a></p>
+  <div class="resume-grid">
+    <div class="rcol rv"><h3><span>💼</span> Work Experience</h3><div id="exp_out"></div></div>
+    <div class="rcol rv d2"><h3><span>🎓</span> Education & Certs</h3><div id="edu_out"></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="sec-eyebrow rv">Get In Touch</div>
+  <h2 class="sec-title rv d1">Let's Build <span class="grad-text">Something</span></h2>
+  <p class="sec-sub rv d2">Have a project idea? Send a message and I'll reply within 24 hours.</p>
+  <div class="contact-inner rv d1">
+    <div class="cform-grid">
+      <div class="cfg"><label>Your Name</label><input type="text" id="fn" placeholder="John Doe"></div>
+      <div class="cfg"><label>Email</label><input type="email" id="fe" placeholder="john@example.com"></div>
+      <div class="cfg"><label>Subject</label><input type="text" id="fs" placeholder="Project Inquiry"></div>
+      <div class="cfg"><label>Budget</label><input type="text" id="fb" placeholder="₹50,000 – ₹1,00,000"></div>
+      <div class="cfg full"><label>Message</label><textarea id="fm" placeholder="Tell me about your project..."></textarea></div>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Send Message ✦</button>
+    <div class="success-bar" id="sb">✅ Message sent! I'll get back to you within 24 hours.</div>
+    <div class="socials" id="socials_out"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo" id="foot_logo">AM.</div>
+  <p id="foot_copy">© 2024 Alex Morgan · Built with passion</p>
+  <div style="display:flex;gap:20px;">
+    <a href="#about" style="color:var(--muted);text-decoration:none;font-size:.82rem;">About</a>
+    <a href="#projects" style="color:var(--muted);text-decoration:none;font-size:.82rem;">Projects</a>
+    <a href="#contact" style="color:var(--muted);text-decoration:none;font-size:.82rem;">Contact</a>
+  </div>
+</footer>
+
+<button class="scroll-top" id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src ="script.js"></script>
+</body>
+</html>
