@@ -1,7 +1,7 @@
 A modern, responsive portfolio website showcasing my skills, projects, and professional journey.
 
 🔗 Live Demo:
-https://shruthinagdhar.github.io/Personal-Professional-Portfolio-Website
+ https://shruthinagdhar.github.io/FUTURE_FS_01
 
  About the Project
 
@@ -52,7 +52,7 @@ Personal-Professional-Portfolio-Website/
 
 How to Run Locally
 Clone the repository:
-git clone https://github.com/shruthinagdhar/Personal-Professional-Portfolio-Website.git
+git clone https://github.com/shruthinagdhar/FUTURE_FS_01.git
 Open the project folder
 Run the website:
 Open index.html in your browser
@@ -63,7 +63,7 @@ Deployment
 This project is deployed using GitHub Pages.
 
  Live Site:
-https://shruthinagdhar.github.io/Personal-Professional-Portfolio-Website
+ https://shruthinagdhar.github.io/FUTURE_FS_01
 
 What I Learned
 Building responsive layouts using CSS
